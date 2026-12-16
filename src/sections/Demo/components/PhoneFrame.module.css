@@ -1,0 +1,99 @@
+.phone {
+  --phone-h: min(760px, 88svh);
+  --phone-w: calc(var(--phone-h) * 0.47);
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden; /* content can never stretch the frame */
+  padding: 10px;
+  border-radius: 3rem;
+  background: var(--c-night);
+  box-shadow: 0 0 0 2px var(--c-violet), 0 40px 80px -20px rgb(0 0 0 / 0.55);
+}
+
+/* Small screens: fixed phone proportions, sized by width */
+@media (max-width: 61.99rem) {
+  .phone {
+    --phone-w: min(88vw, 340px);
+    --phone-h: calc(var(--phone-w) / 0.47);
+  }
+}
+
+/* Desktop: size by screen HEIGHT so the whole phone fits in view */
+@media (min-width: 62rem) {
+  .phone {
+    --phone-h: clamp(520px, calc(100svh - 14rem), 720px);
+  }
+}
+
+.island {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  z-index: 3;
+  width: 84px;
+  height: 24px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--c-night);
+}
+
+.screen {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 2.4rem;
+}
+
+.status {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 26px 8px;
+  font: 700 0.75rem/1 var(--font-body);
+}
+
+.battery {
+  width: 22px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--text);
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tabs {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.55rem 0.5rem 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  background: var(--bg);
+}
+
+.tab {
+  display: grid;
+  place-items: center;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  color: var(--text);
+  opacity: 0.55;
+  transition: opacity var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.tab:hover { opacity: 0.9; }
+.tab[aria-current='true'] { opacity: 1; color: var(--c-rose); }

@@ -1,0 +1,5 @@
+.wrap { display: grid; justify-items: center; gap: 0.6rem; padding: 2rem 1.5rem; text-align: center; }
+.art { width: 130px; height: 130px; border-radius: 40%; margin-bottom: 0.5rem; }
+.num { font: 700 0.7rem/1 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.name { font-size: 1.6rem; }
+.text { font-size: 0.9rem; color: var(--muted); }
