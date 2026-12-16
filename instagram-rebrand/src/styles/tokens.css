@@ -1,0 +1,55 @@
+/* The single source of truth. Components use these, never raw values. */
+:root {
+  /* Palette 2 (lead) */
+  --c-ink: #360568;
+  --c-violet: #5b2a86;
+  --c-rose: #d14081;
+  --c-coral: #ef798a;
+  --c-cream: #f9f5e3;
+  /* Palette 3 (accents) */
+  --c-night: #32004f;
+  --c-magenta: #e50085;
+  --c-peach: #ffac93;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+
+  --text-sm: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --text-xl: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --text-hero: clamp(3.25rem, 1rem + 10vw, 10rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+
+  /* Corners come from the camera silhouette */
+  --radius-frame: 28%;
+  --radius-ui: 0.875rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 250ms;
+}
+
+/* Two surfaces only. Set data-surface on any block. */
+:root, [data-surface='cream'] {
+  --bg: var(--c-cream);
+  --text: var(--c-ink);
+  --muted: var(--c-violet);
+  --accent: var(--c-rose); /* large type and shapes only on cream */
+  --focus: var(--c-violet);
+}
+[data-surface='ink'] {
+  --bg: var(--c-ink);
+  --text: var(--c-cream);
+  --muted: var(--c-peach);
+  --accent: var(--c-coral);
+  --focus: var(--c-peach);
+}
+[data-surface] { background: var(--bg); color: var(--text); }

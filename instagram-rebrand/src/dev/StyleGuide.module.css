@@ -1,0 +1,16 @@
+.page { min-height: 100svh; align-content: start; row-gap: var(--space-5); padding-block: var(--space-5); }
+.title { grid-column: 1 / 11; font-size: var(--text-hero); }
+.intro { grid-column: 6 / 12; display: grid; gap: var(--space-3); justify-items: start; }
+.quote { font: italic var(--text-xl)/1.1 var(--font-accent); color: var(--accent); }
+.swatches {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+.chip { display: block; aspect-ratio: 1; margin-bottom: var(--space-1); border: 1px solid var(--text); border-radius: var(--radius-frame); }
+@media (max-width: 720px) {
+  .title, .intro { grid-column: 1 / -1; }
+}
