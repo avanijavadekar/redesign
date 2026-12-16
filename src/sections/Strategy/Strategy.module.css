@@ -1,0 +1,174 @@
+.block { padding-block: var(--space-5); row-gap: var(--space-3); }
+.position { grid-column: 1 / -1; font-size: var(--text-hero); color: var(--accent); max-width: 8ch; }
+.statement { grid-column: 5 / 12; font-size: var(--text-lg); line-height: 1.45; }
+.subheading { grid-column: 1 / 10; font-size: var(--text-xl); }
+
+.beliefs { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
+.beliefs li { font: italic var(--text-xl)/1.15 var(--font-accent); padding-block: var(--space-1); }
+.beliefs li:nth-child(even) { text-align: right; color: var(--muted); }
+
+.aside { grid-column: 1 / 7; color: var(--muted); }
+.audiences {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+.audience { position: relative; padding: var(--space-4) var(--space-3); }
+.audience::before {
+  content: '';
+  position: absolute;
+  inset: 0 -1.5rem;
+  border: 3px solid var(--c-rose);
+  border-radius: var(--radius-frame);
+  pointer-events: none;
+}
+.audience:nth-child(2) { margin-top: var(--space-4); }
+.audience:nth-child(2)::before { border-color: var(--c-violet); }
+.audience:nth-child(3)::before { border-color: var(--c-coral); }
+.audience h4 { margin: 0 0 var(--space-2); font: 750 var(--text-lg)/1.1 var(--font-display); }
+
+.traits { grid-column: 1 / -1; margin: 0; }
+.trait {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--space-2);
+  align-items: center;
+  padding-block: var(--space-2);
+}
+.trait dt { font: 800 var(--text-xl)/1 var(--font-display); }
+.trait dd { margin: 0; }
+/* Each word is set to act like its meaning */
+.trait:nth-child(1) dt { font-size: calc(var(--text-xl) * 1.5); color: var(--accent); }
+.trait:nth-child(2) dt { font-weight: 450; }
+.trait:nth-child(3) dt { font: italic calc(var(--text-xl) * 1.3)/1 var(--font-accent); }
+.trait:nth-child(4) dt { letter-spacing: -0.05em; color: var(--muted); }
+.trait:nth-child(5) dt { justify-self: start; transform: rotate(-4deg); }
+
+.shift { padding-block: var(--space-6); row-gap: var(--space-3); }
+.columns, .pairs { grid-column: 1 / -1; }
+.columns, .pairs li { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-3); }
+.columns { font-weight: 700; color: var(--muted); }
+.pairs { margin: 0; padding: 0; list-style: none; }
+.pairs li { align-items: center; padding-block: var(--space-3); border-top: 1px solid var(--c-violet); }
+.from { font-size: var(--text-lg); color: var(--muted); }
+.to { font: 750 var(--text-xl)/1 var(--font-display); }
+.note { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--muted); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  .statement, .subheading, .aside { grid-column: 1 / -1; }
+  .audiences { grid-template-columns: 1fr; }
+  .audience:nth-child(2) { margin-top: 0; }
+  .trait { grid-template-columns: 1fr; }
+  .columns, .pairs li { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+  .to { font-size: var(--text-lg); }
+}
+/* ---------- Organic shapes ---------- */
+.strategy {
+  overflow: clip;
+  --blob-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M47 18C78-4 118 22 152 20s52 36 43 69 4 70-31 93-66-5-103 4S2 166 9 128C15 96-2 80 8 55s18-22 39-37Z'/%3E%3C/svg%3E");
+  --blob-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M112 6c35 5 39 39 66 60s27 62-2 82-31 52-74 47-42-35-72-49S-4 101 18 76s15-47 41-59 25-14 53-11Z'/%3E%3C/svg%3E");
+  --splash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M8 112c9-30 46-25 62-48s27-61 55-52 3 44 24 56 50 3 47 29-39 19-53 37-5 57-35 58-25-36-48-41S0 138 8 112Z'/%3E%3C/svg%3E");
+}
+
+.block, .shift { isolation: isolate; }
+.position, .subheading, .beliefs li, .audiences, .traits, .shift,
+.trait:nth-child(5) dt { position: relative; }
+
+/* ---------- Organic shapes ---------- */
+.strategy {
+  overflow: clip;
+  --stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M4 34C38 14 98 18 152 12s104-10 140 3c10 5-2 9 4 16s-6 13-24 14c-62 1-112 4-168 9S22 60 12 50 0 40 4 34Z'/%3E%3C/svg%3E");
+  --panel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400' preserveAspectRatio='none'%3E%3Cpath d='M14 12C60-2 132 14 188 4c14 60 2 120 8 190s-4 130 2 194c-58 16-124-4-188 8C2 330 16 262 6 196S0 74 14 12Z'/%3E%3C/svg%3E");
+}
+.block, .shift { isolation: isolate; }
+
+/* 1. Brush strokes: what we stand for */
+.position, .beliefs li { position: relative; width: fit-content; }
+.position::before,
+.beliefs li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -0.4rem;
+  right: -0.8rem;
+  bottom: 0.08em;
+  height: 0.55em;
+  background: var(--stroke-colour);
+  -webkit-mask: var(--stroke) center / 100% 100% no-repeat;
+  mask: var(--stroke) center / 100% 100% no-repeat;
+}
+.position::before { --stroke-colour: var(--c-peach); right: 20%; height: 0.32em; opacity: 0.6; }
+.beliefs li { font-size: var(--text-xl); padding-inline: var(--space-1); }
+.beliefs li:nth-child(even) { margin-left: auto; }
+.beliefs li::before { opacity: 0.3; }
+.beliefs li:nth-child(1) { --stroke-colour: var(--c-peach); }
+.beliefs li:nth-child(2) { --stroke-colour: var(--c-coral); }
+.beliefs li:nth-child(3) { --stroke-colour: var(--c-rose); }
+.beliefs li:nth-child(4) { --stroke-colour: var(--c-magenta); }
+.beliefs li:nth-child(5) { --stroke-colour: var(--c-violet); }
+
+/* 2. Tinted frames: who it's for */
+.audience::before { z-index: -1; }
+.audience:nth-child(1)::before { background: color-mix(in srgb, var(--c-rose) 12%, transparent); }
+.audience:nth-child(2)::before { background: color-mix(in srgb, var(--c-violet) 10%, transparent); }
+.audience:nth-child(3)::before { background: color-mix(in srgb, var(--c-coral) 18%, transparent); }
+
+
+
+@media (max-width: 760px) {
+  .beliefs li { font-size: var(--text-lg); }
+}
+/* 3. Trait shapes: each one acts out its word */
+.trait { padding-block: var(--space-3); }
+.trait dt { position: relative; justify-self: start; padding-inline: 0.2em; }
+.trait dt::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Expressive: a splash of paint that breaks its bounds */
+.trait:nth-child(1) dt::before {
+  inset: -0.45em -0.5em;
+  background: var(--c-peach);
+  opacity: 0.5;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M8 112c9-30 46-25 62-48s27-61 55-52 3 44 24 56 50 3 47 29-39 19-53 37-5 57-35 58-25-36-48-41S0 138 8 112Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' preserveAspectRatio='none'%3E%3Cpath d='M8 112c9-30 46-25 62-48s27-61 55-52 3 44 24 56 50 3 47 29-39 19-53 37-5 57-35 58-25-36-48-41S0 138 8 112Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* Approachable: soft, with no hard edges */
+.trait:nth-child(2) dt::before {
+  inset: -0.1em -0.25em;
+  border-radius: 999px;
+  background: var(--c-coral);
+  opacity: 0.25;
+}
+/* Curious: a lens peering past the end of the word */
+.trait:nth-child(3) dt::before {
+  width: 1.3em;
+  aspect-ratio: 1;
+  right: -0.55em;
+  top: -0.15em;
+  border: 0.12em solid var(--c-rose);
+  border-radius: 50%;
+  opacity: 0.45;
+}
+/* Empowering: a shape that rises as you read */
+.trait:nth-child(4) dt::before {
+  inset: -0.3em -0.25em 0;
+  background: var(--c-violet);
+  opacity: 0.16;
+  clip-path: polygon(0 80%, 100% 0, 100% 100%, 0 100%);
+}
+/* Playful: the camera's rounded square, knocked off balance */
+.trait:nth-child(5) dt::before {
+  inset: -0.2em -0.15em;
+  border-radius: var(--radius-frame);
+  background: var(--c-magenta);
+  opacity: 0.18;
+  transform: rotate(9deg);
+}
