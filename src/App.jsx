@@ -1,8 +1,24 @@
 import useSmoothScroll from './hooks/useSmoothScroll.js'
-import StyleGuide from './dev/StyleGuide.jsx'
+import Nav from './components/Nav/Nav.jsx'
+import Hero from './sections/Hero/Hero.jsx'
+
+// Placeholders so the navigation works until each section is built
+const upcoming = ['audit', 'strategy', 'identity', 'demo', 'applications']
 
 export default function App() {
   useSmoothScroll()
-  // Temporary preview. Website sections replace this from Stage 3.
-  return <StyleGuide />
+
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        {upcoming.map((id) => (
+          <section key={id} id={id} className="grid" style={{ minHeight: '80vh', paddingBlock: 'var(--space-6)' }}>
+            <h2 style={{ gridColumn: '1 / -1', fontSize: 'var(--text-xl)', textTransform: 'capitalize' }}>{id}</h2>
+          </section>
+        ))}
+      </main>
+    </>
+  )
 }

@@ -1,0 +1,15 @@
+.logo { width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; }
+.under { stroke: var(--c-coral); stroke-width: 9; }
+.frame { stroke: var(--c-rose); stroke-width: 8; }
+.lens { stroke: var(--c-violet); stroke-width: 8; }
+.dot { fill: var(--c-magenta); }
+
+.animate rect,
+.animate .lens {
+  stroke-dasharray: 1;
+  animation: paint 1.4s var(--ease) both;
+}
+@keyframes paint {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

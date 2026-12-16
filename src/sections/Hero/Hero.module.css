@@ -1,0 +1,19 @@
+.hero { min-height: 90svh; align-content: center; row-gap: var(--space-4); padding-block: var(--space-5); }
+.title { grid-column: 1 / -1; font-size: var(--text-hero); max-width: 11ch; }
+.intro { grid-column: 1 / 7; align-self: end; }
+.lede { font: italic var(--text-lg)/1.4 var(--font-accent); margin-bottom: var(--space-3); }
+.cta {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius-ui);
+  font-weight: 700;
+  text-decoration: none;
+}
+.mark { grid-column: 8 / 13; max-width: 26rem; justify-self: end; transform: rotate(8deg); }
+
+@media (max-width: 760px) {
+  .intro { grid-column: 1 / -1; }
+  .mark { grid-column: 5 / 13; }
+}
