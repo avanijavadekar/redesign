@@ -1,0 +1,32 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; padding: 0.4rem 1rem 1.25rem; font-size: 0.8rem; }
+.page button { font-family: var(--font-body); color: inherit; }
+.page h3 { font-size: 1.4rem; }
+.page h4 { font: italic 400 1.15rem/1.1 var(--font-accent); }
+.page input { accent-color: var(--c-rose); }
+.between { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.link { justify-self: start; padding: 0.25rem 0; border: 0; background: none; font-weight: 700; text-decoration: underline; }
+.note { color: var(--muted); font-size: 0.72rem; }
+.note:empty { display: none; }
+.preview { display: grid; gap: 0.4rem; padding: 0.7rem; border-radius: 1.4rem 0.3rem; background: var(--c-ink); color: var(--c-cream); }
+.post { display: flex; align-items: center; gap: 0.6rem; }
+.post svg { width: 42px; height: 42px; flex: none; border-radius: 0.6rem; }
+.post span { display: grid; }
+.post small { color: var(--c-peach); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.chips button { padding: 0.35rem 0.6rem; border: 1.5px solid var(--c-ink); border-radius: 999px; background: none; font-size: 0.72rem; }
+.page .chips button[aria-pressed='true'] { background: var(--c-ink); color: var(--c-cream); }
+.range { display: flex; flex-wrap: wrap; justify-content: space-between; font-weight: 700; }
+.range input { width: 100%; }
+.game { display: grid; gap: 0.15rem; padding: 0.8rem 1rem; border: 2px solid var(--c-ink); border-radius: 1.6rem 0.3rem; background: none; text-align: left; }
+.game strong { font: 750 1.15rem var(--font-display); }
+.page .game[aria-pressed='true'] { background: var(--c-peach); }
+.page .primary, .page .outline { padding: 0.65rem 0.9rem; border: 1.5px solid var(--c-ink); border-radius: 999px; font-weight: 700; }
+.page .primary { background: var(--c-ink); color: var(--c-cream); }
+.outline { background: none; }
+.page button:disabled { opacity: 0.45; cursor: default; }
+.players { display: grid; justify-items: center; gap: 0.5rem; padding: 1.5rem 1rem; border-radius: 45% 55% 50% 50% / 30% 35% 30% 35%; background: var(--c-peach); font: 750 1.2rem var(--font-display); }
+.status { font: 750 1.05rem var(--font-display); }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 12rem; margin: 0 auto; }
+.page .board button { aspect-ratio: 1; border: 0; border-radius: 0.6rem; background: var(--c-ink); color: var(--c-cream); font: 750 1.5rem var(--font-display); opacity: 1; }
+.page h4 { margin: 0; }
+.page .preview { position: sticky; top: 0; z-index: 1; }

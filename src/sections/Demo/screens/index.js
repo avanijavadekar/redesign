@@ -5,6 +5,8 @@ import CirclesScreen from './CirclesScreen.jsx'
 import BeyondScreen from './BeyondScreen.jsx'
 import ExploreScreen from './ExploreScreen.jsx'
 import SeriesScreen from './SeriesScreen.jsx'
+import FeedScreen from './FeedScreen.jsx'
+import GamesScreen from './GamesScreen.jsx'
 
 const screens = {
   modes: ModesScreen,
@@ -14,6 +16,8 @@ const screens = {
   beyond: BeyondScreen,
   explore: ExploreScreen,
   series: SeriesScreen,
+  feed: FeedScreen,
+  games: GamesScreen,
 }
 
 export default screens
