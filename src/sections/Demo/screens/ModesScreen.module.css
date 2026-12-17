@@ -29,7 +29,7 @@
 .ring { display: grid; padding: 2.5px; border: 2px solid var(--mode); border-radius: 50%; }
 .seen .ring { border-color: color-mix(in srgb, var(--text) 25%, transparent); }
 .avatar { width: 48px; height: 48px; border-radius: 50%; }
-.storyName { max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.7rem; }
+.storyName { max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.7rem; }
 
 .post { margin-bottom: 1.4rem; }
 .postHead { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import styles from './PhoneFrame.module.css'
 
 // The bottom tabs jump between features, so the phone itself is also navigation.
@@ -41,14 +42,27 @@ const icons = {
 }
 
 export default function PhoneFrame({ active, onNavigate, children }) {
+  // Screens are designed 300px wide. On a narrower phone, scale the whole app down to match.
+  const screenRef = useRef(null)
+  const [scale, setScale] = useState(1)
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      setScale(Math.min(1, entry.contentRect.width / 300))
+    })
+    observer.observe(screenRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className={styles.phone}>
       <div className={styles.island} aria-hidden="true" />
-      <div className={styles.screen} data-surface="cream">
+      <div ref={screenRef} className={styles.screen} data-surface="cream">
         <div className={styles.status} aria-hidden="true">
           <span>9:41</span>
           <span className={styles.battery} />
         </div>
+        <div className={styles.app} style={{ zoom: scale }}>
         <div className={styles.content}>{children}</div>
         <nav className={styles.tabs} aria-label="Demo app navigation">
           {tabs.map((t) => (
@@ -68,6 +82,7 @@ export default function PhoneFrame({ active, onNavigate, children }) {
             </button>
           ))}
         </nav>
+        </div>
       </div>
     </div>
   )
