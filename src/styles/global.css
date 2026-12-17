@@ -37,3 +37,7 @@ button { font: inherit; cursor: pointer; }
 /* Press feedback inside the demo. Uses `scale`, so it never clashes with transforms. */
 #demo button, #applications button { transition-property: scale, background-color, color, opacity; transition-duration: var(--duration); }
 #demo button:not(:disabled):active, #applications button:active { scale: 0.95; }
+
+/* Word masks need room for descenders; campaign art is cropped while it zooms */
+.w-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+#applications [class*="_art_"] { overflow: hidden; }
