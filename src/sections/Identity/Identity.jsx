@@ -34,9 +34,9 @@ export default function Identity() {
           {artwork ? (
             <img src={artwork} alt="Redesigned camera mark" />
           ) : (
-            <div role="img" aria-label="Placeholder for the redesigned camera mark"><Logo /></div>
+            <div role="img" aria-label="Redesigned camera mark"><Logo /></div>
           )}
-          <figcaption>Code-drawn placeholder. Painted artwork to follow.</figcaption>
+          <figcaption>The concept mark: a hand-drawn camera.</figcaption>
         </figure>
         <div className={styles.thinking}>
           <p>We kept what you already recognise and loosened how it’s made.</p>
@@ -91,7 +91,7 @@ export default function Identity() {
           <span>Interface and body text. ABCDEFGHIJKLM abcdefghijklm 0123456789</span>
         </div>
         <div className={styles.serif}>
-          <p aria-hidden="true">a place to be</p>
+          <p aria-hidden="true">more than a feed</p>
           <h4>Instrument Serif</h4>
           <span>Occasional editorial emphasis.</span>
         </div>

@@ -4,7 +4,7 @@ import styles from './Hero.module.css'
 export default function Hero() {
   return (
     <section id="top" className={`grid ${styles.hero}`}>
-      <h1 className={styles.title}>More than just a feed.</h1>
+      <h1 className={styles.title}>More than a feed.</h1>
       <div className={styles.intro}>
         <p className={styles.lede}>
           A concept redesign of Instagram that feels more personal, expressive

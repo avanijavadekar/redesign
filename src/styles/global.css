@@ -33,3 +33,7 @@ button { font: inherit; cursor: pointer; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Press feedback inside the demo. Uses `scale`, so it never clashes with transforms. */
+#demo button, #applications button { transition-property: scale, background-color, color, opacity; transition-duration: var(--duration); }
+#demo button:not(:disabled):active, #applications button:active { scale: 0.95; }

@@ -1,0 +1,6 @@
+.closing { row-gap: var(--space-3); padding-block: var(--space-6) var(--space-4); }
+.closing > * { grid-column: 1 / -1; }
+.mark { max-width: 5rem; }
+.line { font: 800 var(--text-hero)/0.95 var(--font-display); letter-spacing: -0.035em; max-width: 11ch; }
+.note { font-size: var(--text-sm); color: var(--muted); }
+.top { justify-self: start; color: inherit; font-weight: 700; }
